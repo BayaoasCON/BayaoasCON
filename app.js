@@ -6,7 +6,7 @@ const DEFAULT_ANNOUNCEMENTS = [
     title: "Sunday Worship & Holy Communion",
     category: "Worship",
     event_date: "Every First Sunday • 10:00 AM - 12:00 PM",
-    location: "Main Sanctuary",
+    location: "Bayaoas Church",
     message:
       "Join our church family as we gather around the Lord's Table in worship, prayer, and the preaching of God's Word. Fellowship lunch follows after service.",
     is_pinned: 1,
@@ -21,25 +21,25 @@ const DEFAULT_ANNOUNCEMENTS = [
     message:
       "All high school, college, and young adults are invited for acoustic worship, interactive Bible study, and fellowship games. Bring a friend!",
     is_pinned: 0,
-    created_at: new Date().toISOString(),
+    //created_at: new Date().toISOString(),
   },
   {
     id: 3,
     title: "Bayaoas Community Compassion & Feeding Outreach",
     category: "Outreach",
-    event_date: "Saturday • 8:00 AM",
-    location: "Bayaoas Church & Neighborhood",
+    event_date: "Sunday • 3:00 PM",
+    location: "Bayaoas Church & Neighborhood/ Turko Laoac Pangasinan",
     message:
-      "Volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
+      "Every last sunday of the month, volunteers are welcome to help pack food parcels and bless local families in our community. Sign up after Sunday service.",
     is_pinned: 0,
-    created_at: new Date().toISOString(),
+   // created_at: new Date().toISOString(),
   },
   {
     id: 4,
     title: "Midweek Hour of Prayer & Intercession",
     category: "Prayer",
     event_date: "Wednesday • 7:00 PM",
-    location: "Camantiles / Main Sanctuary",
+    location: "Camantiles / Bayaoas Church",
     message:
       "Come lift up our families, church ministries, students, and community needs together in midweek prayer.",
     is_pinned: 0,
@@ -240,7 +240,6 @@ function loadAnnouncements() {
   renderFeed();
 }
 
-togglePostBtn?.addEventListener("click", openModal);
 closePostBtn?.addEventListener("click", closeModal);
 cancelPostBtn?.addEventListener("click", closeModal);
 
@@ -263,12 +262,45 @@ visitConnectBtn?.addEventListener("click", () => {
 closeConnectBtn?.addEventListener("click", () => connectModalEl?.classList.add("hidden"));
 cancelConnectBtn?.addEventListener("click", () => connectModalEl?.classList.add("hidden"));
 
-connectFormEl?.addEventListener("submit", (e) => {
+connectFormEl?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const name = document.getElementById("visitor-name")?.value.trim();
-  connectFormEl.reset();
-  connectModalEl?.classList.add("hidden");
-  showToast(`Thank you, ${name || "friend"}! Your message has been received.`);
+
+  const submitBtn = document.getElementById("connect-submit-btn");
+  const statusEl = document.getElementById("connect-status");
+  const nameVal = document.getElementById("visitor-name").value.trim();
+
+  // Build FormData BEFORE resetting the form
+  const formData = new FormData(connectFormEl);
+  const payload = Object.fromEntries(formData.entries());
+
+  if (submitBtn) submitBtn.disabled = true;
+  if (statusEl) statusEl.textContent = "Sending...";
+
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      connectFormEl.reset();
+      if (statusEl) statusEl.textContent = "";
+      connectModalEl?.classList.add("hidden");
+      showToast(`Thank you, ${nameVal}! Your prayer request was sent.`);
+    } else {
+      if (statusEl) statusEl.textContent = result.message || "Could not send request. Please try again.";
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "Network error. Please check your connection and try again.";
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
 });
 
 postModalEl?.addEventListener("click", (e) => {
@@ -370,7 +402,31 @@ const HERO_IMAGES = [
     alt: "Bayaoas Church community ministry",
   },
   {
-      src: "./Images/HomeImage4.jpg",
+    src: "./Images/HomeImage4.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+    {
+    src: "./Images/HomeImage5.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+    {
+    src: "./Images/HomeImage6.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+    {
+    src: "./Images/HomeImage7.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+    {
+    src: "./Images/HomeImage8.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+    {
+    src: "./Images/HomeImage9.jpg",
+    alt: "Bayaoas Church community ministry",
+  },
+    {
+    src: "./Images/HomeImage10.jpg",
     alt: "Bayaoas Church community ministry",
   },
 ];
@@ -426,8 +482,6 @@ const ADMIN_SESSION_KEY = "bayaoas_admin_unlocked_v1";
 const ADMIN_PIN = "2026"; // Demo gate only (visible in client JS on GitHub Pages)
 
 const adminToggleBtn = document.getElementById("admin-toggle-btn");
-const connectStatusEl = document.getElementById("connect-status");
-const connectSubmitBtn = document.getElementById("connect-submit-btn");
 
 function isAdminUnlocked() {
   try {
@@ -476,44 +530,6 @@ togglePostBtn?.addEventListener("click", () => {
     return;
   }
   openModal();
-});
-
-connectFormEl?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (connectStatusEl) connectStatusEl.textContent = "Sending...";
-  if (connectSubmitBtn) connectSubmitBtn.disabled = true;
-
-  const formData = new FormData(connectFormEl);
-  const accessKey = String(formData.get("access_key") || "").trim();
-
-  try {
-    if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      throw new Error("Add your Web3Forms access key in index.html to enable email delivery.");
-    }
-
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(Object.fromEntries(formData.entries())),
-    });
-    const data = await res.json();
-
-    if (!res.ok || !data.success) {
-      throw new Error(data.message || "Could not send your request.");
-    }
-
-    const visitorName = String(formData.get("name") || "friend").trim();
-    connectFormEl.reset();
-    if (connectStatusEl) connectStatusEl.textContent = "";
-    connectModalEl?.classList.add("hidden");
-    showToast(`Thank you, ${visitorName}! Your prayer request was emailed to the church.`);
-  } catch (err) {
-    if (connectStatusEl) {
-      connectStatusEl.textContent = err.message || "Unable to send right now.";
-    }
-  } finally {
-    if (connectSubmitBtn) connectSubmitBtn.disabled = false;
-  }
 });
 
 // Initialize Admin Mode state on load
