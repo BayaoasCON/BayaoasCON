@@ -60,6 +60,73 @@
           <div id="hero-dots" class="hero-dots" aria-label="Slide indicators"></div>
         </div>
       </div>
+<!-- Compact Our Story Teaser + Dropdown -->
+    <section id="story" class="story-strip">
+      <div class="container">
+        <details class="story-dropdown">
+          <summary class="story-summary">
+            <div class="story-summary-text">
+              <span class="section-eyebrow">OUR STORY</span>
+              <strong>From a faithful few to a growing family</strong>
+            </div>
+            <span class="story-toggle-pill">
+              Read Story <span class="story-chevron" aria-hidden="true">&#9662;</span>
+            </span>
+          </summary>
+
+          <div class="story-content">
+            <p>
+              There was a season when Bayaoas Church of the Nazarene almost closed its doors. Attendance had dwindled to just a handful of members, and pastors came and went. To anyone looking from the outside, it looked like the end of a chapter.
+            </p>
+            <p>
+              Yet God was not finished with Bayaoas. Through quiet prayers, stubborn faith, and the perseverance of a remnant who refused to give up on the mission, the church held on. Today, we are witnessing a living testimony of renewal—new families walking through the doors, youth stepping up to serve, and a congregation growing stronger in Christ together.
+            </p>
+            <blockquote class="story-quote">
+              &ldquo;Do not despise these small beginnings, for the Lord rejoices to see the work begin.&rdquo;
+              <span>&mdash; Zechariah 4:10</span>
+            </blockquote>
+            <div class="testimony-share">
+<details class="testimony-dropdown">
+              <summary class="testimony-summary">
+                <span>Share Your Testimony</span>
+                <span class="testimony-chevron" aria-hidden="true">&#9662;</span>
+              </summary>
+
+              <div class="testimony-share-body">
+                <p class="testimony-sub">Has God made the impossible possible in your life? Encourage our church family by sharing your story.</p>
+
+                <form id="testimony-form">
+                  <input type="hidden" name="access_key" value="0babf997-d3dd-4035-8113-ee07a4a61fdb" />
+                  <input type="hidden" name="subject" value="New Testimony Shared - Bayaoas Church" />
+                  <input type="hidden" name="from_name" value="BayaoasCON Website" />
+                  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+                  <div class="form-group">
+                    <label for="testimony-name">Name (Optional)</label>
+                    <input id="testimony-name" name="name" type="text" placeholder="Leave blank to stay anonymous" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="testimony-message">Your Story / Testimony</label>
+                    <textarea id="testimony-message" name="message" rows="4" required placeholder="Share how God moved in your life..."></textarea>
+                  </div>
+
+                  <div class="testimony-footer">
+                    <p id="testimony-status" class="modal-sub" role="status"></p>
+                    <button type="submit" id="testimony-submit-btn" class="btn-bronze">Send Testimony</button>
+                  </div>
+                </form>
+              </div>
+            </details>
+                </div>
+
+
+              </form>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
     </section>
     <!-- Mission & About Band -->
     <section id="about" class="mission-band">
@@ -149,9 +216,16 @@
             <h3>Midweek Prayer &amp; Care</h3>
             <p>Intercessory prayer, Bible study, and community outreach supporting families across Bayaoas and neighboring barangays.</p>
           </article>
+
+                    <article class="ministry-card">
+            <span class="ministry-tag">Wednseday-Thursday • 12pm-1pm (Urdaneta National Highschool)</span>
+            <h3>CAMPUS MINISTRY </h3>
+            <p>Supporting students on campus with encouraging Bible studies, honest conversations, prayer, and mentorship to help them grow in their faith.</p>
+          </article>
         </div>
       </div>
     </section>
+    
 
     <!-- Events & Announcements Bulletin -->
     <main id="announcements-section" class="container feed-section">
@@ -270,6 +344,95 @@
   Get Directions
 </a>
         </div>
+      </div>
+    </section>
+    <!-- Church Officers Dropdown Section -->
+    <section id="officers" class="officers-band">
+      <div class="container">
+        <details class="officers-dropdown">
+          <summary class="officers-summary">
+            <div>
+              <span class="section-eyebrow">SERVANT LEADERSHIP</span>
+              <h2>CHURCH LEADERS</h2>
+            </div>
+            <span class="dropdown-chevron" aria-hidden="true">&#9662;</span>
+          </summary>
+
+          <div class="officers-grid">
+            <article class="officer-card">
+              <img src="./Images/SampleImageOffciers.jpg" alt="Senior Pastor" class="officer-photo" />
+              <span class="officer-role">SENIOR PASTOR</span>
+              <h3>REV. LOURDES PADILLO SIAPNO</h3>
+              <p>Leading worship, preaching, and pastoral care for Bayaoas Church of the Nazarene.</p>
+            </article>
+
+            <article class="officer-card">
+              <img src="./Images/SampleImageOffciers.jpg" alt="Church Secretary" class="officer-photo" />
+              <span class="officer-role">CHURCH SECRETARY</span>
+              <h3>PTR. JAYPEE BEROSIL</h3>
+              <p>Overseeing church records, announcements, and congregation communications.</p>
+            </article>
+
+            <article class="officer-card">
+              <img src="./Images/SampleImageOffciers.jpg" alt="Church Treasurer" class="officer-photo" />
+              <span class="officer-role">CHURCH TREASURER</span>
+              <h3>OFELIA MAPATAC</h3>
+              <p>Managing church stewardship, tithes, and ministry financial transparency.</p>
+            </article>
+
+           <article class="officer-card">
+              <img src="./Images/SampleImageOffciers.jpg" alt="NYI President" class="officer-photo" />
+              <span class="officer-role">NYI PRESIDENT</span>
+              <h3>BRIAN JOSIAH SIAPNO</h3>
+              <p>Guiding our youth and young adults in discipleship, fellowship, and outreach.</p>
+
+              <!-- Nested NYI Officers Dropdown (kept) -->
+              <details class="sub-officers-dropdown">
+                <summary class="sub-officers-summary">
+                  <span>View NYI Officers</span>
+                  <span class="sub-chevron" aria-hidden="true">&#9662;</span>
+                </summary>
+                <ul class="sub-officers-list">
+                  <li>
+                    <img src="./Images/SampleImageOffciers.jpg" alt="NYI Vice President" class="sub-officer-photo" />
+                    <div class="sub-officer-info">
+                      <span class="sub-role">Vice President</span>
+                      <strong>ASHLYN SUMERA</strong>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="./Images/SampleImageOffciers.jpg" alt="NYI Secretary" class="sub-officer-photo" />
+                    <div class="sub-officer-info">
+                      <span class="sub-role">Secretary</span>
+                      <strong>JIREH SORIANO</strong>
+                    </div>
+                  </li>
+                  <li>
+                    <img src="./Images/SampleImageOffciers.jpg" alt="NYI Treasurer" class="sub-officer-photo" />
+                    <div class="sub-officer-info">
+                      <span class="sub-role">Treasurer</span>
+                      <strong>JENNLYN</strong>
+                    </div>
+                  </li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="officer-card">
+              <img src="./Images/SampleImageOffciers.jpg" alt="NMI President" class="officer-photo" />
+              <span class="officer-role">NMI PRESIDENT</span>
+              <h3>Sha-Sha Jane Berosil</h3>
+              <p>Mobilizing the congregation for missions, prayer, and compassionate outreach.</p>
+            </article>
+
+            <article class="officer-card">
+              <img src="./Images/SampleImageOffciers.jpg" alt="NDI President" class="officer-photo" />
+              <span class="officer-role">NDI PRESIDENT</span>
+              <h3>John Mark Soriano</h3>
+              <p>Leading Sunday School, Bible study, and lifelong discipleship across all ages.</p>
+            </article>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -402,7 +565,11 @@
       </form>
     </div>
   </div>
-
+<!-- Image Zoom Lightbox -->
+  <div id="image-lightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Zoomed photo">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close zoomed photo">&times;</button>
+    <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+  </div>
   <script src="./app.js"></script>
 </body>
 
