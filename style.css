@@ -1097,3 +1097,366 @@ body:not(.admin-enabled) [data-delete-id] {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* Church Officers Collapsible Dropdown */
+.officers-band {
+  padding: 28px 0 48px;
+  background: #f8f5ef;
+}
+
+.officers-dropdown {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.officers-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+
+.officers-summary::-webkit-details-marker {
+  display: none;
+}
+
+.officers-summary h2 {
+  margin: 2px 0 0;
+  font-size: 1.3rem;
+}
+
+.dropdown-chevron {
+  font-size: 1.4rem;
+  color: #9a6b2e;
+  transition: transform 0.2s ease;
+}
+
+.officers-dropdown[open] .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.officers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.officer-card {
+  background: #f8f5ef;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.officer-photo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 12px;
+  display: block;
+  border: 3px solid #c59d5f;
+  background: #e9e4da;
+}
+
+.officer-role {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #9a6b2e;
+  margin-bottom: 6px;
+}
+
+.officer-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.officer-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* Nested NYI Officers Dropdown */
+.sub-officers-dropdown {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.14);
+  text-align: left;
+}
+
+.sub-officers-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9a6b2e;
+  cursor: pointer;
+  list-style: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(197, 157, 95, 0.12);
+}
+
+.sub-officers-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sub-chevron {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.sub-officers-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.sub-officer-photo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #c59d5f;
+  background: #e9e4da;
+}
+
+.sub-officer-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sub-role {
+  color: #6b6b6b;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sub-officers-list strong {
+  color: #222;
+  font-size: 0.86rem;
+}
+
+/* Click-to-zoom cursor on officer photos */
+.officer-photo,
+.sub-officer-photo {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.officer-photo:hover,
+.sub-officer-photo:hover {
+  transform: scale(1.06);
+}
+
+/* Lightbox Overlay */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-backdrop.hidden {
+  display: none;
+}
+
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 12px;
+  border: 3px solid #c59d5f;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+/* Seamless Full-Width Story Strip (Matches Dark Hero Theme) */
+.story-strip {
+  width: 100%;
+  padding: 20px 16px;
+  background: linear-gradient(180deg, #241911 0%, #1c140e 100%);
+  border-top: 1px solid rgba(197, 157, 95, 0.25);
+  border-bottom: 1px solid rgba(197, 157, 95, 0.25);
+}
+
+.story-dropdown {
+  max-width: 960px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 157, 95, 0.35);
+  border-radius: 14px;
+  padding: 16px 24px;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.story-dropdown:hover {
+  border-color: rgba(197, 157, 95, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.story-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.story-summary::-webkit-details-marker {
+  display: none;
+}
+
+.story-summary-text .section-eyebrow {
+  color: #d4af6a;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  display: block;
+}
+
+.story-summary-text strong {
+  display: block;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #f8f5ef;
+  margin-top: 3px;
+}
+
+.story-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1c140e;
+  background: linear-gradient(135deg, #d8b574, #b88c46);
+  border: none;
+  padding: 9px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(197, 157, 95, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.story-summary:hover .story-toggle-pill {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(197, 157, 95, 0.4);
+}
+
+.story-chevron {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.story-dropdown[open] .story-chevron {
+  transform: rotate(180deg);
+}
+
+.story-content {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(197, 157, 95, 0.25);
+  color: #e6dfd4;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.story-content p {
+  margin: 0 0 14px;
+}
+
+.story-quote {
+  margin: 18px 0 24px;
+}
+
+.testimony-dropdown {
+  margin-top: 28px;
+  border-top: 1px dashed rgba(197, 157, 95, 0.35);
+  padding-top: 22px;
+}
+
+.story-quote span {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #d4af6a;
+}
+
+/* Mobile tweak so button sits cleanly below text */
+@media (max-width: 600px) {
+  .story-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.testimony-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(197, 157, 95, 0.16);
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  color: #f3d79e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.testimony-summary::-webkit-details-marker,
+.testimony-summary::marker {
+  display: none;
+  content: "";
+}
+.testimony-share-body {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(197, 157, 95, 0.25);
+  color: #f8f5ef;
+}
+
+.testimony-sub {
+  color: #d7cfc2;
+}
+
+.testimony-share-body label {
+  color: #f3d79e;
+}
