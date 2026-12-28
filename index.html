@@ -1,410 +1,1099 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bayaoas Church of the Nazarene • Welcome Home</title>
-  <link rel="stylesheet" href="./style.css" />
-</head>
-<body>
-  <div class="site-shell">
-    <!-- Hero Banner -->
-    <section class="welcome-hero" id="top">
-      <img
-        id="hero-slide-img"
-        src="./Images/HomeImage1.jpg"
-        alt="Bayaoas Church of the Nazarene sanctuary and congregation"
-        class="hero-photo"
-      />
-      <div class="hero-scrim" aria-hidden="true"></div>
+:root {
+  --bg-page: #ede8df;
+  --bg-shell: #f8f5ef;
+  --bg-card: #ffffff;
+  --bg-warm: #f2ece1;
+  --ink-dark: #231911;
+  --ink-muted: #66584b;
+  --ink-white: #ffffff;
+  --bronze: #b88428;
+  --bronze-dark: #946617;
+  --gold-soft: #e6c687;
+  --border-soft: rgba(35, 25, 17, 0.12);
+  --shadow-soft: 0 12px 32px rgba(27, 20, 14, 0.08);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
 
-      <!-- Previous / Next Controls -->
-      <button type="button" id="hero-prev-btn" class="hero-nav-btn hero-prev" aria-label="Previous photo">&#10094;</button>
-      <button type="button" id="hero-next-btn" class="hero-nav-btn hero-next" aria-label="Next photo">&#10095;</button>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-      <!-- Floating Topbar -->
-      <header class="topbar">
-        <div class="container topbar-inner">
-          <a href="#top" class="brand-logo">Bayaoas Church of the Nazarene</a>
+html {
+  scroll-behavior: smooth;
+}
 
-          <div class="topbar-bottom-row">
-            <nav class="nav-links" aria-label="Primary navigation">
-              <a href="#top">HOME</a>
-              <a href="#about">ABOUT</a>
-              <a href="#ministries">MINISTRIES</a>
-              <a href="#announcements-section">EVENTS</a>
-              <a href="#visit">VISIT</a>
-            </nav>
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-page);
+  color: var(--ink-dark);
+  line-height: 1.55;
+}
 
-            <div class="topbar-actions">
-              <span id="live-badge" class="live-badge" title="Static Bulletin Mode">
-                <span class="pulse-dot"></span>
-                <span id="live-text">BULLETIN</span>
-              </span>
-              <button type="button" id="toggle-post-btn" class="btn-outline-gold">+ POST UPDATE</button>
-              <a href="#visit" class="btn-bronze">PLAN A VISIT</a>
-            </div>
-          </div>
-        </div>
-      </header>
+.site-shell {
+  max-width: 1320px;
+  margin: 1rem auto;
+  background: var(--bg-shell);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(25, 18, 12, 0.12);
+}
 
-      <!-- Bottom-Centered Welcome Overlay + Slide Dots -->
-      <div class="container hero-overlay">
-        <div class="hero-copy">
-          <p class="hero-kicker">LOVING GOD • LOVING PEOPLE • SERVING THE WORLD</p>
-          <h1>WELCOME<br />TO OUR CHURCH</h1>
-          <div class="hero-cta-row">
-            <a href="#visit" class="btn-bronze btn-lg">JOIN US THIS SUNDAY</a>
-            <a href="#announcements-section" class="btn-outline-light btn-lg">VIEW BULLETIN</a>
-          </div>
-          <div id="hero-dots" class="hero-dots" aria-label="Slide indicators"></div>
-        </div>
-      </div>
-    </section>
-    <!-- Mission & About Band -->
-    <section id="about" class="mission-band">
-      <div class="container mission-grid">
-        <div class="mission-left">
-          <span class="section-eyebrow">WHO WE ARE</span>
-          <h2 class="mission-heading">Bayaoas Church of the Nazarene</h2>
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
 
-          <p class="mission-statement">
-            We are a welcoming Christ-centered family in Bayaoas committed to making Christlike disciples in the nations—fulfilling the Great Commission through evangelism, holiness, discipleship, and compassion.
-          </p>
+/* Top Floating Navigation */
+.topbar {
+  position: absolute;
+  top: 1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1080px, calc(100% - 2rem));
+  z-index: 10;
+  background: rgba(32, 22, 14, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  padding: 0.9rem 1.5rem;
+}
 
-          <div class="pillars-grid">
-            <div class="pillar-card">
-              <strong>CHRISTIAN</strong>
-              <span>Rooted in historic Christian faith, Scripture, and the transforming grace of Jesus Christ.</span>
-            </div>
-            <div class="pillar-card">
-              <strong>HOLINESS</strong>
-              <span>Believing God calls and empowers believers to live lives of wholehearted love and integrity.</span>
-            </div>
-            <div class="pillar-card">
-              <strong>MISSIONAL</strong>
-              <span>Serving families, neighbors, and communities with practical compassion and hope.</span>
-            </div>
-          </div>
+.topbar-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+}
 
-          <div class="mission-actions">
-            <button type="button" id="connect-btn" class="connect-pill">
-              <span class="connect-orb" aria-hidden="true"></span>
-              <span class="connect-word">connect with us</span>
-            </button>
-          </div>
-        </div>
+.brand-logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink-white);
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
 
-        <div class="mission-right">
-          <div class="laptop-mockup" aria-label="Church congregation preview">
-            <div class="laptop-bezel">
-              <div class="laptop-screen">
-                <img
-                  src="./Images/HomeImage1.jpg"
-                  alt="Bayaoas Church of the Nazarene congregation"
-                  class="screen-photo"
-                />
-              </div>
-            </div>
-            <div class="laptop-base">
-              <div class="laptop-notch"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+.topbar-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
 
-    <!-- Ministries Section -->
-    <section id="ministries" class="ministries-band">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">GROW &amp; SERVE TOGETHER</span>
-            <h2>CHURCH MINISTRIES</h2>
-          </div>
-          <span class="results-count">A place for every generation</span>
-        </div>
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
 
-        <div class="ministries-grid">
-          <article class="ministry-card">
-            <span class="ministry-tag">SUNDAYS • 10:00 AM - 12:00 PM</span>
-            <h3>Sunday Worship Service</h3>
-            <p>Heartfelt congregational singing, prayer, and practical Bible preaching for the whole family on the Bayaoas Church.</p>
-          </article>
+.nav-links a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
 
-          <article class="ministry-card">
-            <span class="ministry-tag">SUNDAYS • 10:00 AM</span>
-            <h3>Children's Sunday School</h3>
-            <p>Safe, joyful Bible stories, memory verses, and creative activities helping kids know and love Jesus.</p>
-          </article>
+.nav-links a:hover {
+  color: var(--gold-soft);
+}
 
-          <article class="ministry-card">
-            <span class="ministry-tag">FRIDAYS • 6:30 PM</span>
-            <h3>Nazarene Youth International (NYI)</h3>
-            <p>High school, college, and young professionals gathering for worship, small groups, games, and mentorship.</p>
-          </article>
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
 
-          <article class="ministry-card">
-            <span class="ministry-tag">WEDNESDAYS • 7:00 PM</span>
-            <h3>Midweek Prayer &amp; Care</h3>
-            <p>Intercessory prayer, Bible study, and community outreach supporting families across Bayaoas and neighboring barangays.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink-white);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+}
 
-    <!-- Events & Announcements Bulletin -->
-    <main id="announcements-section" class="container feed-section">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow">CONGREGATION BULLETIN</span>
-          <h2>UPCOMING EVENTS &amp; ANNOUNCEMENTS</h2>
-        </div>
-        <span id="results-count" class="results-count">Showing all updates</span>
-      </div>
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+}
 
-      <div class="feed-layout">
-        <div class="feed-main-col">
-          <div id="featured-slot"></div>
+/* Buttons */
+.btn-bronze,
+.btn-outline-gold,
+.btn-outline-light,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition: 0.18s ease;
+  border: 1px solid transparent;
+}
 
-          <div class="controls-bar">
-            <div class="filter-bar" role="group" aria-label="Filter by category">
-              <button type="button" class="filter-pill active" data-category="All">All</button>
-              <button type="button" class="filter-pill" data-category="Worship">Worship</button>
-              <button type="button" class="filter-pill" data-category="Youth">Youth</button>
-              <button type="button" class="filter-pill" data-category="Outreach">Outreach</button>
-              <button type="button" class="filter-pill" data-category="Prayer">Prayer</button>
-              <button type="button" class="filter-pill" data-category="Announcement">General</button>
-            </div>
+.btn-bronze {
+  background: var(--bronze);
+  color: var(--ink-white);
+}
 
-            <div class="search-box">
-              <input type="search" id="search-input" placeholder="Search events or keywords..." aria-label="Search events" />
-            </div>
-          </div>
+.btn-bronze:hover {
+  background: var(--bronze-dark);
+}
 
-          <div id="feed-grid" class="feed-grid"></div>
-        </div>
+.btn-outline-gold {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-dark);
+}
 
-        <aside class="feed-side-col">
-          <div class="info-card">
-            <h3>WEEKLY SCHEDULE</h3>
-            <ul class="schedule-list">
-              <li>
-                <strong>Sunday Morning Worship</strong>
-                <span>10:00 AM - 12:00 PM • Bayaoas Church</span>
-              </li>
-              <li>
-                <strong>Midweek Prayer Meeting</strong>
-                <span>Wednesday • 7:00 PM • Camantiles</span>
-              </li>
-              <li>
-                <strong>Youth Fellowship Night (NYI)</strong>
-                <span>Every other Friday • 6:30 PM • Bayaoas Church</span>
-              </li>
-            </ul>
-          </div>
+.btn-outline-gold:hover {
+  background: var(--gold-soft);
+}
 
-          <div class="info-card">
-            <h3>BULLETIN OVERVIEW</h3>
-            <div class="stats-row">
-              <div class="stat-tile">
-                <span id="stat-total" class="stat-num">0</span>
-                <span class="stat-lbl">Updates</span>
-              </div>
-              <div class="stat-tile">
-                <span id="stat-pinned" class="stat-num">0</span>
-                <span class="stat-lbl">Featured</span>
-              </div>
-            </div>
-            <button type="button" id="reset-demo-btn" class="btn-secondary btn-full">Reset Sample Bulletin</button>
-          </div>
-        </aside>
-      </div>
-    </main>
+.btn-outline-light {
+  background: rgba(25, 18, 12, 0.5);
+  color: var(--ink-white);
+  border-color: rgba(255, 255, 255, 0.65);
+}
 
-    <!-- Plan a Visit & Contact Section -->
-    <section id="visit" class="visit-band">
-      <div class="container visit-grid">
-        <div class="visit-card">
-          <span class="section-eyebrow">NEW HERE?</span>
-          <h2>PLAN YOUR SUNDAY VISIT</h2>
-          <p class="visit-copy">
-            Whether you are exploring faith for the first time or looking for a church family to call home, you are welcome just as you are. Arrive 10–15 minutes early for warm greetings and seating assistance.
-          </p>
-          <ul class="visit-details">
-            <li><strong>Location:</strong> Bayaoas, Urdaneta City, Pangasinan</li>
-            <li><strong>Dress Code:</strong> Come comfortable—smart casual or Sunday best are both welcome</li>
-            <li><strong>For Families:</strong> Children's Sunday School classes run alongside our morning service</li>
-          </ul>
-          <div class="visit-actions">
-            <button type="button" id="visit-connect-btn" class="btn-bronze">SEND A MESSAGE / PRAYER REQUEST</button>
-          </div>
-        </div>
-        
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
 
-        <div class="visit-card visit-card-dark">
-          <span class="section-eyebrow gold-text">CHURCH LEADERSHIP &amp; CARE</span>
-          <h3>NEED PRAYER OR PASTORAL CARE?</h3>
-          <p class="visit-copy light-copy">
-            Our pastoral team and church board would love to pray with you, answer questions about baptism or membership, or schedule a home visit.
-          </p>
-          <div class="contact-list">
-            <!-- <div><strong>Office Hours:</strong> Tuesday – Saturday • 10:00 AM – 4:00 PM</div> -->
-            <div><strong>Sunday Worship:</strong> 10:00 AM - 12:00 PM</div>
-            <div><strong>Sunday Potluck:</strong> Every last Sunday of the month after Service</div>
-          </div>
-          <div class="mini-map-card">
-            
-  <iframe
-    title="Map to Bayaoas Church of the Nazarene"
-    src="https://maps.google.com/maps?q=33-B%20Bayaoas%20National%20Road%2C%20Bayaoas%2C%20Urdaneta%20City%2C%20Pangasinan&t=&z=16&ie=UTF8&iwloc=&output=embed"
-    loading="lazy"
-    referrerpolicy="no-referrer-when-downgrade">
-  </iframe>
-</div>
-<a
-  href="https://www.google.com/maps/search/?api=1&query=Bayaoas+Church+of+the+Nazarene+Urdaneta+City+Pangasinan"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="btn-bronze btn-full">
-  Get Directions
-</a>
-        </div>
-      </div>
-    </section>
+.btn-secondary {
+  background: var(--bg-warm);
+  color: var(--ink-dark);
+  border-color: var(--border-soft);
+}
 
-   <footer id="footer" class="site-footer">
-      <div class="container footer-flex">
-        <span>Bayaoas Church of the Nazarene • Loving God, Loving People, Serving the World</span>
-        <button type="button" id="admin-toggle-btn" class="mini-btn footer-admin-btn">Admin Mode: Off</button>
-      </div>
-    </footer>
-  </div>
+.btn-secondary:hover {
+  background: #e4dccd;
+}
 
-  <!-- Live Toast -->
-  <div id="live-toast" class="live-toast hidden" role="status" aria-live="polite"></div>
+.btn-lg {
+  padding: 0.75rem 1.45rem;
+  font-size: 0.8rem;
+}
 
-  <!-- Post Announcement Modal -->
-  <div id="post-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h2 id="modal-title">POST NEW ANNOUNCEMENT</h2>
-          <p class="modal-sub">Saved directly in your browser's local bulletin storage.</p>
-        </div>
-        <button type="button" id="close-post-btn" class="btn-icon" aria-label="Close modal">✕</button>
-      </div>
+.btn-full {
+  width: 100%;
+  margin-top: 0.85rem;
+}
 
-      <form id="announcement-form">
-        <div class="form-group">
-          <label for="title-input">Title</label>
-          <input type="text" id="title-input" placeholder="e.g. Sunday Communion &amp; Fellowship" required />
-        </div>
+/* Hero Banner - Full Photo + Centered Welcome Text */
+/* Hero Banner - Full Photo + Next/Prev Slider */
+.welcome-hero {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #231810;
+}
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="category-input">Category</label>
-            <select id="category-input">
-              <option value="Announcement">General</option>
-              <option value="Worship">Worship</option>
-              <option value="Youth">Youth</option>
-              <option value="Outreach">Outreach</option>
-              <option value="Prayer">Prayer</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="date-input">Date &amp; Time</label>
-            <input type="text" id="date-input" placeholder="e.g. Sunday • 10:00 AM" />
-          </div>
-        </div>
+.hero-photo {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
 
-        <div class="form-group">
-          <label for="location-input">Location</label>
-          <input type="text" id="location-input" placeholder="e.g. Bayaoas Church" />
-        </div>
+.hero-photo.is-fading {
+  opacity: 0.35;
+}
 
-        <div class="form-group">
-          <label for="message-input">Details</label>
-          <textarea id="message-input" rows="4" placeholder="Write the announcement details..." required></textarea>
-        </div>
+.hero-scrim {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 18, 13, 0.35) 0%,
+    rgba(24, 18, 13, 0.05) 45%,
+    rgba(20, 14, 9, 0.85) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
 
-        <div class="form-footer">
-          <label class="checkbox-label">
-            <input type="checkbox" id="pin-input" />
-            <span>Pin as featured</span>
-          </label>
-          <div class="modal-buttons">
-            <button type="button" id="cancel-post-btn" class="btn-secondary">Cancel</button>
-            <button type="submit" class="btn-bronze">Publish</button>
-          </div>
-        </div>
-        <p id="form-status" class="form-status"></p>
-      </form>
-    </div>
-  </div>
+.hero-overlay {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding: 2rem 1.5rem 1.65rem;
+}
+.hero-kicker {
+  color: #f3d999;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
 
-  <!-- Connect / Prayer Request Modal (Single Instance + Web3Forms) -->
-  <div id="connect-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h2 id="connect-modal-title">Connect &amp; Prayer Request</h2>
-          <p class="modal-sub">Share a prayer need, visitor note, or question with Bayaoas Church.</p>
-        </div>
-        <button type="button" id="close-connect-btn" class="btn-icon" aria-label="Close modal">&times;</button>
-      </div>
+.hero-copy h1 {
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
 
-      <form id="connect-form">
-        <!-- Replace with your Web3Forms access key from web3forms.com -->
-        <input type="hidden" name="access_key" value="0babf997-d3dd-4035-8113-ee07a4a61fdb" />
-        <input type="hidden" name="subject" value="New Prayer Request / Connect - Bayaoas Church" />
-        <input type="hidden" name="from_name" value="BayaoasCON Website" />
-        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+/* Prev / Next Arrow Buttons */
+.hero-nav-btn {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(24, 18, 13, 0.65);
+  backdrop-filter: blur(6px);
+  color: var(--ink-white);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
 
-        <div class="form-group">
-          <label for="visitor-name">Your Name</label>
-          <input id="visitor-name" name="name" type="text" required placeholder="e.g., Maria Santos" />
-        </div>
+.hero-nav-btn:hover {
+  background: var(--bronze);
+  border-color: var(--gold-soft);
+  transform: translateY(-50%) scale(1.06);
+}
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="visitor-email">Email (optional)</label>
-            <input id="visitor-email" name="email" type="email" placeholder="you@example.com" />
-          </div>
-          <div class="form-group">
-            <label for="request-type">Request Type</label>
-            <select id="request-type" name="request_type">
-              <option value="Prayer Request">Prayer Request</option>
-              <option value="First-Time Visit">First-Time Visit</option>
-              <option value="Pastoral Care">Pastoral Care</option>
-              <option value="Ministry Question">Ministry Question</option>
-            </select>
-          </div>
-        </div>
+.hero-prev {
+  left: 1.15rem;
+}
 
-        <div class="form-group">
-          <label for="visitor-message">Prayer Request or Message</label>
-          <textarea id="visitor-message" name="message" rows="4" required placeholder="How can our church family pray for you?"></textarea>
-        </div>
+.hero-next {
+  right: 1.15rem;
+}
 
-        <p id="connect-status" class="modal-sub" role="status"></p>
+/* Slide Indicator Dots */
+.hero-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
 
-        <div class="form-footer">
-          <label class="checkbox-label">
-            <input type="checkbox" id="private-prayer-input" name="private_prayer" value="Yes" />
-            Keep confidential (pastoral team only)
-          </label>
-          <div class="modal-buttons">
-            <button type="button" id="cancel-connect-btn" class="btn-secondary">Cancel</button>
-            <button type="submit" id="connect-submit-btn" class="btn-bronze">Send Request</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
 
-  <script src="./app.js"></script>
-</body>
+.hero-dot.active {
+  background: var(--gold-soft);
+  transform: scale(1.25);
+}
 
+@media (max-width: 600px) {
+  .hero-nav-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+    top: 45%;
+  }
 
-</html>
+  .hero-prev {
+    left: 0.6rem;
+  }
+
+  .hero-next {
+    right: 0.6rem;
+  }
+
+  .hero-dots {
+    margin-top: 0.65rem;
+  }
+}
+
+/* Mission & About Band */
+.mission-band {
+  padding: 4rem 0;
+  background: var(--bg-shell);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--bronze-dark);
+  margin-bottom: 0.45rem;
+}
+
+.mission-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+  margin-bottom: 0.9rem;
+}
+
+.mission-statement {
+  font-size: 1.03rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.5rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+}
+
+.pillar-card strong {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: var(--bronze-dark);
+  margin-bottom: 0.35rem;
+}
+
+.pillar-card span {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.connect-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--ink-dark);
+  color: var(--ink-white);
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.connect-pill:hover {
+  background: var(--bronze-dark);
+}
+
+.connect-orb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+}
+
+/* Laptop Mockup */
+.mission-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.laptop-mockup {
+  width: 100%;
+  max-width: 440px;
+}
+
+.laptop-bezel {
+  background: #1f1b18;
+  padding: 12px 12px 14px;
+  border-radius: 16px 16px 4px 4px;
+  box-shadow: var(--shadow-soft);
+}
+
+.laptop-screen {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.screen-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.laptop-base {
+  height: 14px;
+  background: linear-gradient(180deg, #d6cfc4, #b3aa9c);
+  border-radius: 0 0 12px 12px;
+  position: relative;
+}
+
+.laptop-notch {
+  width: 64px;
+  height: 5px;
+  background: #8f8679;
+  border-radius: 0 0 6px 6px;
+  margin: 0 auto;
+}
+
+/* Ministries Band */
+.ministries-band {
+  padding: 3.75rem 0;
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.ministries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.ministry-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.ministry-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--bronze-dark);
+  background: var(--bg-warm);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.ministry-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.22rem;
+  margin-bottom: 0.45rem;
+}
+
+.ministry-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* Bulletin Section */
+.feed-section {
+  padding: 3.75rem 1.5rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+
+.results-count {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.feed-layout {
+  display: grid;
+  grid-template-columns: 1.75fr 0.9fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--ink-dark);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill.active,
+.filter-pill:hover {
+  background: var(--ink-dark);
+  color: var(--ink-white);
+  border-color: var(--ink-dark);
+}
+
+.search-box input {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  font-size: 0.86rem;
+  min-width: 220px;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.1rem;
+}
+
+.featured-banner,
+.event-card,
+.info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.featured-banner {
+  border-left: 5px solid var(--bronze);
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #fffdf9, #f7efe0);
+}
+
+.card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.badge-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-warm);
+  color: var(--bronze-dark);
+}
+
+.badge-featured {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-white);
+  background: var(--bronze);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+}
+
+.event-card h3,
+.featured-banner h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.event-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bronze-dark);
+  margin-bottom: 0.55rem;
+}
+
+.event-body {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.9rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.mini-btn {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.mini-btn:hover {
+  border-color: var(--ink-dark);
+  color: var(--ink-dark);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2.25rem;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-soft);
+  color: var(--ink-muted);
+}
+
+/* Sidebar */
+.feed-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.info-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.9rem;
+}
+
+.schedule-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.schedule-list li strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.schedule-list li span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.stat-tile {
+  background: var(--bg-warm);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--bronze-dark);
+}
+
+.stat-lbl {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Plan a Visit Band */
+.visit-band {
+  padding: 3.75rem 0;
+  background: var(--bg-warm);
+  border-top: 1px solid var(--border-soft);
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+}
+
+.visit-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.visit-card-dark {
+  background: #241911;
+  color: var(--ink-white);
+}
+
+.gold-text {
+  color: var(--gold-soft);
+}
+
+.visit-card h2,
+.visit-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  margin-bottom: 0.75rem;
+}
+
+.visit-copy {
+  color: var(--ink-muted);
+  margin-bottom: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.light-copy {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.visit-details,
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+/* Footer */
+.site-footer {
+  background: #1b130d;
+  color: rgba(255, 255, 255, 0.82);
+  padding: 1.35rem 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+}
+
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Modals & Toast */
+.hidden {
+  display: none !important;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 14, 9, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+.modal-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 540px;
+  padding: 1.65rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.modal-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+}
+
+.modal-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.btn-icon {
+  background: var(--bg-warm);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.live-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background: #231911;
+  color: var(--ink-white);
+  border-left: 4px solid var(--bronze);
+  padding: 0.85rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  z-index: 60;
+  font-size: 0.88rem;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 860px) {
+  .site-shell {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .topbar {
+    position: static;
+    transform: none;
+    width: 100%;
+    border-radius: 0;
+    background: #241810;
+    border: none;
+    border-bottom: 2px solid var(--bronze);
+    padding: 0.75rem 1rem;
+  }
+
+  .welcome-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 1.5rem 1rem 1.15rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(20, 14, 9, 0.82) 100%);
+  }
+
+  .mission-grid,
+  .feed-layout,
+  .visit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-right {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.55rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .topbar-actions {
+    justify-content: center;
+  }
+
+  .hero-kicker {
+    display: none;
+  }
+
+  .hero-copy h1 {
+    font-size: 1.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 0.72rem;
+  }
+
+  .pillars-grid,
+  .ministries-grid,
+  .feed-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+ .search-box,
+  .search-box input {
+    width: 100%;
+  }
+} /* <-- Close the @media (max-width: 600px) block HERE */
+
+/* Now these apply to ALL screen sizes (desktop, tablet, and mobile) */
+.site-footer .footer-admin-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3d999;
+  border: 1px solid rgba(243, 217, 153, 0.45);
+  padding: 0.35rem 0.8rem;
+}
+
+.site-footer .footer-admin-btn:hover {
+  background: rgba(243, 217, 153, 0.18);
+  color: #ffffff;
+  border-color: #f3d999;
+}
+
+/* Hide bulletin editing actions for regular visitors */
+body:not(.admin-enabled) #toggle-post-btn,
+body:not(.admin-enabled) [data-delete-id] {
+  display: none !important;
+}
+
+.map-wrapper {
+  margin-top: 1.5rem;
+}
+
+.mini-map-card {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 1rem;
+}
+
+.mini-map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 600px) {
+  .map-card {
+    aspect-ratio: 4 / 3;
+  }
+}
