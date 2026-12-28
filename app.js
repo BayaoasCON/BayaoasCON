@@ -10,7 +10,7 @@ const DEFAULT_ANNOUNCEMENTS = [
     message:
       "Join our church family as we gather around the Lord's Table in worship, prayer, and the preaching of God's Word. Fellowship lunch follows after service.",
     is_pinned: 1,
-    created_at: new Date().toISOString(),
+    //created_at: new Date().toISOString(),
   },
   {
     id: 2,
@@ -43,7 +43,7 @@ const DEFAULT_ANNOUNCEMENTS = [
     message:
       "Come lift up our families, church ministries, students, and community needs together in midweek prayer.",
     is_pinned: 0,
-    created_at: new Date().toISOString(),
+   // created_at: new Date().toISOString(),
   },
 ];
 
@@ -534,3 +534,32 @@ togglePostBtn?.addEventListener("click", () => {
 
 // Initialize Admin Mode state on load
 syncAdminUI();
+// Image Zoom Lightbox for Officer Photos
+const lightboxEl = document.getElementById("image-lightbox");
+const lightboxImgEl = document.getElementById("lightbox-img");
+const lightboxCloseBtn = document.getElementById("lightbox-close");
+
+function closeLightbox() {
+  lightboxEl?.classList.add("hidden");
+  if (lightboxImgEl) lightboxImgEl.src = "";
+}
+
+document.addEventListener("click", (e) => {
+  const img = e.target.closest(".officer-photo, .sub-officer-photo");
+  if (!img || !lightboxEl || !lightboxImgEl) return;
+
+  lightboxImgEl.src = img.src;
+  lightboxImgEl.alt = img.alt;
+  lightboxEl.classList.remove("hidden");
+});
+
+lightboxCloseBtn?.addEventListener("click", closeLightbox);
+lightboxEl?.addEventListener("click", (e) => {
+  if (e.target === lightboxEl) closeLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightboxEl && !lightboxEl.classList.contains("hidden")) {
+    closeLightbox();
+  }
+});
