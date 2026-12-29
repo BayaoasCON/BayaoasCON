@@ -35,12 +35,12 @@ body {
 }
 
 .site-shell {
-  max-width: 1320px;
-  margin: 1rem auto;
+  max-width: 100%;
+  margin: 0 auto;
   background: var(--bg-shell);
-  border-radius: 22px;
+  border-radius: 0;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(25, 18, 12, 0.12);
+  box-shadow: none;
 }
 
 .container {
@@ -208,11 +208,11 @@ body {
 /* Hero Banner - Full Photo + Next/Prev Slider */
 .welcome-hero {
   position: relative;
-  width: 100%;
-  display: grid;
-  place-items: center;
+  min-height: 85vh;
   overflow: hidden;
-  background: #231810;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .hero-photo {
@@ -243,17 +243,10 @@ body {
 }
 
 .hero-overlay {
-  grid-area: 1 / 1;
-  align-self: end;
   position: relative;
   z-index: 2;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  text-align: center;
-  padding: 2rem 1.5rem 1.65rem;
+  padding-top: 140px;
+  padding-bottom: 48px;
 }
 .hero-kicker {
   color: #f3d999;
@@ -273,6 +266,11 @@ body {
   letter-spacing: 0.08em;
   margin-bottom: 1rem;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+.story-strip {
+  position: relative;
+  z-index: 3;
+  clear: both;
 }
 
 /* Prev / Next Arrow Buttons */
@@ -960,10 +958,11 @@ body {
 
 /* Mobile & Tablet Responsive */
 @media (max-width: 860px) {
-  .site-shell {
-    margin: 0;
-    border-radius: 0;
-  }
+.site-shell {
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 0;
+}
 
   .topbar {
     position: static;
@@ -1459,4 +1458,84 @@ body:not(.admin-enabled) [data-delete-id] {
 
 .testimony-share-body label {
   color: #f3d79e;
+}
+.welcome-hero {
+  position: relative;
+  min-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Keep the photo and dark scrim behind everything */
+.hero-photo,
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-scrim {
+  z-index: 1;
+}
+
+/* Pin slide dots cleanly at the bottom edge of the photo */
+.hero-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+/* Slim dark bar below the hero photo */
+.welcome-bar {
+  background: #1c140e;
+  border-top: 1px solid rgba(197, 157, 95, 0.25);
+  padding: 28px 16px;
+}
+
+.welcome-bar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.welcome-bar-copy .hero-kicker {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #d4af6a;
+}
+
+.welcome-bar-copy h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: #f8f5ef;
+}
+
+.welcome-bar .hero-cta-row {
+  margin: 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .welcome-bar-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .welcome-bar .hero-cta-row {
+    justify-content: center;
+  }
 }
