@@ -1697,7 +1697,7 @@ body:not(.admin-enabled) [data-delete-id] {
 
 .angel-icon {
   display: block;
-  width: 77px; /* Try 36px–48px for a dainty size */
+  width: 0px; /* Try 36px–48px for a dainty size */
   max-width: 100%;
   height: auto;
   filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
