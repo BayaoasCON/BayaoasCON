@@ -390,7 +390,11 @@ loadAnnouncements();
 // Hero Image Slider (Add new filenames from your Images/ folder here)
 const HERO_IMAGES = [
   {
-    src: "./Images/HomeImage1.jpg",
+    src: "./Images/HomeImage1b.jpg",
+    alt: "Bayaoas Church of the Nazarene sanctuary and congregation",
+  },
+  {
+    src: "./Images/HomeImage1c.jpg",
     alt: "Bayaoas Church of the Nazarene sanctuary and congregation",
   },
   {
@@ -561,5 +565,34 @@ lightboxEl?.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && lightboxEl && !lightboxEl.classList.contains("hidden")) {
     closeLightbox();
+  }
+});
+
+const lightbox = document.getElementById("image-lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxClose = document.getElementById("lightbox-close");
+
+function openLightbox(src, alt) {
+  if (!lightbox || !lightboxImg || !src) return;
+  lightboxImg.src = src;
+  lightboxImg.alt = alt || "Zoomed congregation photo";
+  lightbox.classList.remove("hidden");
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target.closest(".screen-photo, .officer-photo, .sub-officer-photo");
+  if (target) {
+    openLightbox(target.currentSrc || target.getAttribute("src"), target.alt);
+    return;
+  }
+
+  if (event.target === lightbox || event.target === lightboxClose) {
+    lightbox?.classList.add("hidden");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    lightbox?.classList.add("hidden");
   }
 });
