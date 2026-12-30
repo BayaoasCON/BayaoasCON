@@ -1539,3 +1539,182 @@ body:not(.admin-enabled) [data-delete-id] {
     justify-content: center;
   }
 }
+
+/* Testimony dropdown & form spacing */
+.testimony-dropdown[open] .testimony-summary {
+  margin-bottom: 12px;
+}
+
+.testimony-share-body {
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(197, 157, 95, 0.25);
+  color: #f8f5ef;
+}
+
+.testimony-sub {
+  margin: 0 0 16px;
+  line-height: 1.55;
+  color: #d7cfc2;
+}
+
+.testimony-share-body .form-group {
+  margin-bottom: 16px;
+}
+
+.testimony-share-body .form-group label {
+  margin-bottom: 6px;
+  color: #f3d79e;
+}
+
+.testimony-share-body input,
+.testimony-share-body textarea {
+  padding: 10px 14px;
+}
+
+.testimony-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-top: 2px;
+}
+.screen-photo {
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.screen-photo:hover {
+  transform: scale(1.03);
+}
+/* Floating Baby Angel Animation */
+.floating-angel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  pointer-events: none; /* Never blocks clicks on buttons or forms */
+  user-select: none;
+  opacity: 0.9;
+  animation: angelDrift 24s ease-in-out infinite;
+}
+
+.angel-icon {
+  display: inline-block;
+  font-size: 2rem;
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.65));
+  animation: angelBob 2.6s ease-in-out infinite;
+}
+
+.angel-glow {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Smooth path around the edges and across the viewport */
+@keyframes angelDrift {
+  0% {
+    transform: translate(-10vw, 18vh) scaleX(1);
+  }
+  25% {
+    transform: translate(35vw, 12vh) scaleX(1);
+  }
+  50% {
+    transform: translate(85vw, 24vh) scaleX(1);
+  }
+  51% {
+    transform: translate(85vw, 24vh) scaleX(-1);
+  }
+  75% {
+    transform: translate(45vw, 72vh) scaleX(-1);
+  }
+  98% {
+    transform: translate(-10vw, 60vh) scaleX(-1);
+  }
+  100% {
+    transform: translate(-10vw, 18vh) scaleX(1);
+  }
+}
+
+/* Gentle flapping/floating bob */
+@keyframes angelBob {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+/* Respect accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+  .floating-angel,
+.angel-icon {
+  display: block;
+  width: 20px;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.55));
+  animation: angelBob 2.6s ease-in-out infinite;
+}
+  .floating-angel {
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+  }
+}
+/* Floating Baby Angel Animation */
+.floating-angel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.88;
+  animation: angelDrift 24s ease-in-out infinite;
+}
+
+.angel-icon {
+  display: block;
+  width: 77px; /* Try 36px–48px for a dainty size */
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+  animation: angelBob 2.6s ease-in-out infinite;
+}
+
+.angel-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Optional: even smaller on mobile screens */
+@media (max-width: 600px) {
+  .angel-icon {
+    width: 34px;
+  }
+}
