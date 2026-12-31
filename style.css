@@ -1715,6 +1715,15 @@ body:not(.admin-enabled) [data-delete-id] {
 /* Optional: even smaller on mobile screens */
 @media (max-width: 600px) {
   .angel-icon {
-    width: 34px;
+    width: 0%;
+  }
+}
+
+@media (max-width: 640px) {
+  .carousel-slide img,
+  .carousel-item img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 25%; /* keeps faces & "HOLINESS UNTO THE LORD" higher */
   }
 }
